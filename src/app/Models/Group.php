@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Group extends Model
 {
+    /** @use HasFactory<\Database\Factories\GroupFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -18,7 +20,7 @@ class Group extends Model
 
     public function users()
     {
-        return $this->belongsToMany(Group::class, 'group_user');
+        return $this->belongsToMany(User::class, 'group_users');
     }
 
     public function messages()
